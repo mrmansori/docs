@@ -1,0 +1,35 @@
+---
+title: "Flow priority"
+description: "POST /v1/flow-priority/rank"
+---
+
+Ranks a set of patients by **flow-management priority**: who to address first to free up beds and
+improve the unit's flow.
+
+```http
+POST /v1/flow-priority/rank
+```
+
+## Body
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `patient_ids` | string[] | Patients to prioritize. **Required.** |
+
+```bash
+curl -X POST https://api.mansori-group.com/v1/flow-priority/rank \
+  -H "X-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "patient_ids": ["12345", "67890", "11111"] }'
+```
+
+## Response
+
+Returns the patients **ranked by priority**, with the rationale for each position (decision support;
+a professional confirms).
+
+## Errors
+
+| HTTP | `code` | Cause |
+| --- | --- | --- |
+| `502` | `MANSORI_FHIR_002` | Error querying the FHIR server. |

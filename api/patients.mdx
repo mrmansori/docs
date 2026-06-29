@@ -1,0 +1,44 @@
+---
+title: "Patients"
+description: "GET /v1/patients"
+---
+
+Read the clinical data Mansori uses for its predictions. Data is read from your FHIR server; Mansori
+does not store it.
+
+## List patients
+
+```http
+GET /v1/patients?limit=20&offset=0
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `limit` | int | Max number of results (pagination). |
+| `offset` | int | Offset (pagination). |
+
+## Get a patient
+
+```http
+GET /v1/patients/{patient_id}
+```
+
+```bash
+curl https://api.mansori-group.com/v1/patients/12345 \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+## Sub-resources
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /v1/patients/{patient_id}/conditions` | Conditions/diagnoses (FHIR `Condition`). |
+| `GET /v1/patients/{patient_id}/medications` | Patient medications. |
+| `GET /v1/patients/{patient_id}/encounters` | Encounters (FHIR `Encounter`). |
+
+## Errors
+
+| HTTP | `code` | Cause |
+| --- | --- | --- |
+| `404` | `MANSORI_FHIR_001` | Patient not found. |
+| `502` | `MANSORI_FHIR_003` | Error querying the FHIR server. |

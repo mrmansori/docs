@@ -1,0 +1,36 @@
+---
+title: "Care gaps"
+description: "POST /v1/care-gaps/detect"
+---
+
+Detects a patient's **barriers to discharge** and care gaps: what is left to resolve before they can
+be discharged safely.
+
+```http
+POST /v1/care-gaps/detect
+```
+
+## Body
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `patient_id` | string | Patient identifier. **Required.** |
+
+```bash
+curl -X POST https://api.mansori-group.com/v1/care-gaps/detect \
+  -H "X-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "patient_id": "12345" }'
+```
+
+## Response
+
+Returns the list of detected gaps (e.g. pending tests, unmet criteria) as decision support for the
+clinical team.
+
+## Errors
+
+| HTTP | `code` | Cause |
+| --- | --- | --- |
+| `404` | `MANSORI_FHIR_001` | Patient not found. |
+| `502` | `MANSORI_FHIR_002` | Error querying the FHIR server. |

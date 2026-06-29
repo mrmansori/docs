@@ -1,0 +1,90 @@
+---
+title: "Discharge prediction"
+description: "POST /v1/discharge/predict"
+---
+
+Estimates a patient's **expected length of stay** and **likely discharge date**, with an auditable
+explanation. Powered by [ARCA](/arca).
+
+```http
+POST /v1/discharge/predict
+```
+
+## Headers
+
+| Header | Value |
+| --- | --- |
+| `X-API-Key` | Your API key. |
+| `Content-Type` | `application/json` |
+
+## Body
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `patient_id` | string | Patient identifier in your FHIR system. **Required.** |
+| `admission_date` | string (ISO 8601) | Optional. If omitted, it is inferred from the patient's latest encounter; if none, the current time is used. |
+
+```bash
+curl -X POST https://api.mansori-group.com/v1/discharge/predict \
+  -H "X-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "patient_id": "12345" }'
+```
+
+## Response
+
+| Field | Description |
+| --- | --- |
+| `prediction_id` | Unique id of this prediction (for your support/audit). |
+| `patient_id` | The patient this prediction is for. |
+| `admission_date` | Admission date used for the calculation. |
+| `admission_source` | `client_provided`, `inferred_from_encounter` or `fallback_now`. |
+| `predicted_discharge_date` | Likely discharge date (ISO 8601). |
+| `expected_los_days` | Expected length of stay, in days. |
+| `expected_range_days` | Plausible range `[min, max]`. |
+| `expected_discharge_window` | `{ earliest, latest }` discharge window. |
+| `confidence` | Confidence of the estimate (0–1). |
+| `category` | Clinical category `{ key, label }`. |
+| `summary` | Plain-language explanation — see [Explainability](/explainability). |
+| `quality_notes` | Honest notes on when to trust the prediction less. |
+| `governance` | EU AI Act decision-support notices. |
+| `metadata.engine_version` | Opaque engine version, e.g. `arca/0.1.0`. |
+
+```json
+{
+  "data": {
+    "prediction_id": "7756b4c9-fe9a-409d-a9c9-20afefb443cf",
+    "patient_id": "12345",
+    "admission_date": "2026-06-29T09:57:49+02:00",
+    "admission_source": "inferred_from_encounter",
+    "predicted_discharge_date": "2026-07-08T09:57:49+02:00",
+    "expected_los_days": 9,
+    "expected_range_days": [7, 11],
+    "expected_discharge_window": { "earliest": "...", "latest": "..." },
+    "confidence": 0.6,
+    "category": { "key": "cardiac", "label": "Cardiac" },
+    "summary": "Patient classified as 'Cardiac', age 71, with 3 active conditions. The estimated length of stay is above the typical range for this category, mainly reflecting the patient's overall clinical complexity.",
+    "quality_notes": ["Not yet calibrated to this site's historical data."],
+    "governance": {
+      "framework": "EU AI Act (high-risk) — clinical decision support",
+      "decision_support_only": true,
+      "requires_human_confirmation": true,
+      "disclaimer": "Estimate for decision support only; not a diagnosis or a clinical order. Must be validated by a healthcare professional."
+    },
+    "metadata": { "agent": "discharge_planner", "agent_version": "0.2.0", "engine_version": "arca/0.1.0" }
+  },
+  "meta": { "tenant_id": "your-tenant", "requested_at": "..." }
+}
+```
+
+<Note>
+Mansori returns only what is useful to act on. It never exposes the internal indices, weights or
+formulas used to compute the prediction.
+</Note>
+
+## Errors
+
+| HTTP | `code` | Cause |
+| --- | --- | --- |
+| `404` | `MANSORI_FHIR_001` | Patient not found. |
+| `502` | `MANSORI_FHIR_002` | Error querying the FHIR server. |

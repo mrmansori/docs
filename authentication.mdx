@@ -1,0 +1,27 @@
+---
+title: "Authentication"
+description: "How to identify your calls with your API key"
+---
+
+Every call to the Mansori API is authenticated with your **API key**, sent in the `X-API-Key` header.
+
+```bash
+curl https://api.mansori-group.com/v1/patients/12345 \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+## Best practices
+
+- **Keep it secret** (environment variable), never in code or in Git.
+- **One API key per project/tenant**: each key only sees its own account's data.
+- If a key leaks, **revoke it** from the console and generate a new one.
+
+## Authentication errors
+
+| Code | Meaning |
+| --- | --- |
+| `401` | Missing or invalid API key. |
+| `403` | The key is not allowed to access that resource. |
+| `429` | Rate limit exceeded. |
+
+Error responses follow the format `{ "error": { "code": "...", "message": "..." } }`.

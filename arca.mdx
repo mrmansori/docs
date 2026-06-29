@@ -1,0 +1,32 @@
+---
+title: "ARCA: the intelligence engine"
+description: "What powers Mansori's predictions"
+---
+
+**ARCA** is the engine that powers the Mansori API. When you request a length-of-stay prediction,
+ARCA computes it. You don't integrate or install it: it lives **inside** the API and reaches clients
+through it.
+
+## What it does
+
+ARCA estimates a patient's **clinical complexity** and, from it, their **expected length of stay**.
+Three ideas guide it:
+
+- **On standards:** it works with **SNOMED CT** and **ICD-10** codes, so it understands your EHR data
+  without bespoke translations.
+- **By population:** it automatically distinguishes **adult, pediatric and maternal** patients and
+  applies the right model to each.
+- **Conservative and explainable:** it errs on the safe side and always tells you why in plain
+  language (see [Explainability](/explainability)).
+
+## What it is not
+
+- **Not a diagnosis.** It is **decision support**: a professional always confirms.
+- **Not a replacement** for clinical judgement or the team's planning.
+- **It does not store** patient data: computation is in memory.
+
+## Versioning
+
+Every prediction carries the engine version that produced it (`metadata.engine_version`, e.g.
+`arca/0.1.0`), so you can audit and reproduce any result over time. Mansori never exposes the
+internal indices, weights or formulas behind a prediction.

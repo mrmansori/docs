@@ -1,47 +1,60 @@
 ---
 title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+description: "Your first discharge prediction in 5 minutes"
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+## 1. Get your API key
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+Open the [console](https://app.mansori-group.com), create your project and copy your **API key**.
+The key identifies your account (tenant) on every call. **Never share it or commit it to Git.**
 
-## Prerequisites
+## 2. Make your first call
 
-Before you begin, you must have:
+Predict a patient's length of stay with a `POST` to `/v1/discharge/predict`. You only need the
+`patient_id` (Mansori resolves the patient's data through the FHIR adapter configured for your
+account).
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+```bash
+curl -X POST https://api.mansori-group.com/v1/discharge/predict \
+  -H "X-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "patient_id": "12345" }'
+```
 
-## Get started
+## 3. Read the response
 
-<Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+```json
+{
+  "data": {
+    "prediction_id": "7756b4c9-fe9a-409d-a9c9-20afefb443cf",
+    "patient_id": "12345",
+    "admission_date": "2026-06-29T09:57:49+02:00",
+    "admission_source": "inferred_from_encounter",
+    "predicted_discharge_date": "2026-07-08T09:57:49+02:00",
+    "expected_los_days": 9,
+    "expected_range_days": [7, 11],
+    "expected_discharge_window": { "earliest": "...", "latest": "..." },
+    "confidence": 0.6,
+    "category": { "key": "cardiac", "label": "Cardiac" },
+    "summary": "Patient classified as 'Cardiac', age 71, with 3 active conditions. The estimated length of stay is above the typical range for this category, mainly reflecting the patient's overall clinical complexity.",
+    "quality_notes": ["Not yet calibrated to this site's historical data."],
+    "governance": {
+      "framework": "EU AI Act (high-risk) — clinical decision support",
+      "decision_support_only": true,
+      "requires_human_confirmation": true,
+      "disclaimer": "Estimate for decision support only; not a diagnosis or a clinical order. Must be validated by a healthcare professional."
+    },
+    "metadata": { "agent": "discharge_planner", "agent_version": "0.2.0", "engine_version": "arca/0.1.0" }
+  },
+  "meta": { "tenant_id": "your-tenant", "requested_at": "..." }
+}
+```
 
-    ```bash
-    npm install your-package
-    ```
-  </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+<Card title="How to read the response" href="/explainability" icon="lightbulb">
+  The `summary`, `quality_notes` and `governance` fields tell you what you got and how far to trust it.
+</Card>
 
-    ```bash
-    your-cli init
-    ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+## Next steps
 
-    ```bash
-    your-cli start
-    ```
-  </Step>
-</Steps>
-
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
-
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+- [Authentication](/authentication) — how to send your API key.
+- [API reference](/api/discharge-predict) — every endpoint.

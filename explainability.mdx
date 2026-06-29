@@ -1,0 +1,47 @@
+---
+title: "Explainability & governance"
+description: "How to read the why of each prediction"
+---
+
+Every Mansori prediction includes a plain-language **`summary`**, honest **`quality_notes`**, and a
+**`governance`** block with responsible-use notices. Together they let you trust and audit the result
+and stay compliant with the **EU AI Act** when you integrate it.
+
+## `summary`
+
+A natural-language explanation of the prediction in qualitative terms — never an internal metric,
+weight or formula.
+
+```json
+"summary": "Patient classified as 'Cardiac', age 71, with 3 active conditions. The estimated length of stay is above the typical range for this category, mainly reflecting the patient's overall clinical complexity."
+```
+
+## `quality_notes`
+
+Honest signals about when to trust the prediction less (incomplete data, no local calibration, etc.).
+
+```json
+"quality_notes": [
+  "Lower confidence for this prediction.",
+  "Not yet calibrated to this site's historical data."
+]
+```
+
+## `governance`
+
+```json
+"governance": {
+  "framework": "EU AI Act (high-risk) — clinical decision support",
+  "decision_support_only": true,
+  "requires_human_confirmation": true,
+  "disclaimer": "Estimate for decision support only; not a diagnosis or a clinical order. Must be validated by a healthcare professional."
+}
+```
+
+Show these notices to your users and record that a professional **confirms** the prediction before
+acting on it. Mansori is decision support, never an autonomous decision.
+
+## What you will not find
+
+By design, the response never exposes the internal indices, weights, formulas or raw codes used to
+build the prediction. You get what is **useful** to act on — not the recipe.

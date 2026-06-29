@@ -1,20 +1,30 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "Mansori API"
+description: "European healthcare AI on open standards (HL7 FHIR, SNOMED, ICD-10)"
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+## What is Mansori
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+**Mansori** is a healthcare AI API that adds intelligence to your hospital software so you don't have
+to build it. You send clinical data in **HL7 FHIR** format and get back actionable predictions and
+metrics, each with an **auditable explanation**:
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
+- **Length-of-stay prediction** (expected discharge) — powered by **ARCA**, our complexity engine.
+- **Ward capacity** — current and projected occupancy plus upcoming discharges.
+- **Flow priority** — which patient to address first to free up a bed.
+- **Care gaps** — barriers to discharge.
+
+Mansori is **decision support**, not diagnosis: every response carries a human-oversight notice and a
+plain-language "why", aligned with the **EU AI Act**.
+
+## How it works
+
+1. You sign up and get an **API key** in the console.
+2. You call the API with your FHIR data.
+3. You integrate the response into your system (HIS/EHR, dashboard, etc.).
+
+Your data is never stored: Mansori processes in memory and never persists patient information.
+
+<Card title="Get started in 5 minutes" href="/quickstart" icon="rocket">
+  Make your first discharge prediction with a single `POST`.
 </Card>

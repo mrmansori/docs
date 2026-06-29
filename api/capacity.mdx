@@ -1,0 +1,36 @@
+---
+title: "Ward capacity"
+description: "POST /v1/capacity/assess"
+---
+
+Assesses a unit's **occupancy**: how many beds exist, how many will free up soon and the expected
+pressure, based on the predicted discharges of a set of patients.
+
+```http
+POST /v1/capacity/assess
+```
+
+## Body
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `patient_ids` | string[] | Patients admitted to the unit. **Required.** |
+| `total_beds` | int | Total number of beds in the unit. **Required.** |
+
+```bash
+curl -X POST https://api.mansori-group.com/v1/capacity/assess \
+  -H "X-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "patient_ids": ["12345", "67890"], "total_beds": 24 }'
+```
+
+## Response
+
+Returns current occupancy, expected discharges over the next few days and the resulting capacity
+pressure, so you can anticipate bottlenecks.
+
+## Errors
+
+| HTTP | `code` | Cause |
+| --- | --- | --- |
+| `502` | `MANSORI_FHIR_002` | Error querying the FHIR server. |
